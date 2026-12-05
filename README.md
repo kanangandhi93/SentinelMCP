@@ -1,5 +1,10 @@
 # SentinelMCP
 
+![SentinelMCP - Security-Context-Aware MCP Server for Jira & Confluence](docs/cover.jpg)
+
+- **Devpost Submission**: https://devpost.com/software/sentinelmcp-z2weyo
+- **YouTube Demo**: http://www.youtube.com/watch?v=X1t-GPEkQaM
+
 **SentinelMCP** is a context-aware AppSec & Threat Modeling engine built on **Atlassian Forge** and the **Model Context Protocol (MCP)**. It bridges Jira issue context and Confluence security baselines directly into developer IDEs (Cursor, Claude Desktop, Antigravity) to detect Broken Object Level Authorization (BOLA / IDOR) risks, generate defensive negative unit tests, and record tamper-resistant audit sign-offs in `@forge/kvs`.
 
 ---
