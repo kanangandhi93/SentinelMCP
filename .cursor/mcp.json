@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "sentinel-mcp": {
+      "command": "node",
+      "args": [
+        "d:/02 AI agent application/03 Projects/13 hackathon/SentinelMCP/local-bridge.js"
+      ],
+      "env": {
+        "FORGE_WEBTRIGGER_URL": "https://fc787f16-3aaa-4115-b4a0-1d2656bbdc5f.hello.atlassian-dev.net/x1/2Jmem1FRAq6zAwEPKeWH60x8f1A",
+        "SENTINEL_BRIDGE_KEY": "SENTINEL_MCP_SECRET_2026"
+      }
+    }
+  }
+}
