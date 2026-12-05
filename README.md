@@ -4,6 +4,38 @@
 
 ---
 
+## Architecture & Security
+
+![SentinelMCP Architecture & Security](docs/architecture.jpg)
+
+```text
++-------------------+      JSON-RPC / stdio      +-----------------------+
+|   AI Coding IDE   | <------------------------> |   local-bridge.js     |
+| (Cursor/Antigrav) |                            | (x-sentinel-key auth) |
++-------------------+                            +-----------+-----------+
+                                                             | HTTPS POST
+                                                             v
++------------------------------------------------------------------------+
+|                     Atlassian Forge Cloud Boundary                     |
+|  +------------------------+      +----------------------------------+  |
+|  |  MCP Webtrigger Router | ---> |        3 Security MCP Tools      |  |
+|  |  (Regex Input Guard)   |      | - get_threat_context             |  |
+|  +------------------------+      | - generate_security_tests        |  |
+|                                  | - record_audit_signoff           |  |
+|  +------------------------+      +-----------------+----------------+  |
+|  |  Forge KVS (@forge/kvs)| <----------------------+                   |
+|  | (SHA-256 Audit Ledger) |      +----------------------------------+  |
+|  +------------------------+      | Jira & Confluence REST APIs v3   |  |
+|                                  | (Scoped OAuth 2.0 Permissions)   |  |
+|                                  +----------------------------------+  |
++------------------------------------------------------------------------+
+```
+
+- **Zero External Storage:** All audit sign-offs and SHA-256 verification hashes are stored inside isolated Atlassian Forge Key-Value Storage (`@forge/kvs`).
+- **Defense-in-Depth:** Enforces `SENTINEL_BRIDGE_KEY` header authentication and strict `issueKey` regex validation before any Jira/Confluence API call.
+
+---
+
 ## Key Capabilities
 
 - **Threat Context (`get_threat_context`)**: Reads Jira issue details, scans for BOLA/IDOR patterns, merges Confluence security baselines (with OWASP API #1 fallback), and returns a consolidated risk profile.
